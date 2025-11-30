@@ -11,16 +11,20 @@ public class BoardDAO {
 
     // INSERT
     public int insertBoard(BoardVO vo) {
-        String sql = "INSERT INTO BOARD(title, writer, category, content) VALUES(?,?,?,?)";
+        String sql = "INSERT INTO BOARD(title, writer, category, content, filename) VALUES(?,?,?,?,?)";
 
         try {
             Connection conn = JDBCUtil.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql);
+
             pstmt.setString(1, vo.getTitle());
             pstmt.setString(2, vo.getWriter());
             pstmt.setString(3, vo.getCategory());
             pstmt.setString(4, vo.getContent());
+            pstmt.setString(5, vo.getFilename());  // ★ 파일명 추가됨
+
             return pstmt.executeUpdate();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -30,17 +34,21 @@ public class BoardDAO {
 
     // UPDATE
     public int updateBoard(BoardVO vo) {
-        String sql = "UPDATE BOARD SET title=?, writer=?, category=?, content=? WHERE id=?";
+        String sql = "UPDATE BOARD SET title=?, writer=?, category=?, content=?, filename=? WHERE id=?";
 
         try {
             Connection conn = JDBCUtil.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql);
+
             pstmt.setString(1, vo.getTitle());
             pstmt.setString(2, vo.getWriter());
             pstmt.setString(3, vo.getCategory());
             pstmt.setString(4, vo.getContent());
-            pstmt.setInt(5, vo.getId());
+            pstmt.setString(5, vo.getFilename());  // ★ 수정 시 파일 변경 지원
+            pstmt.setInt(6, vo.getId());
+
             return pstmt.executeUpdate();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -55,13 +63,16 @@ public class BoardDAO {
         try {
             Connection conn = JDBCUtil.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql);
+
             pstmt.setInt(1, vo.getId());
             return pstmt.executeUpdate();
+
         } catch (Exception e) {
             e.printStackTrace();
         }
         return 0;
     }
+
 
     // SELECT ONE
     public BoardVO selectBoard(BoardVO vo) {
@@ -71,6 +82,7 @@ public class BoardDAO {
         try {
             Connection conn = JDBCUtil.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql);
+
             pstmt.setInt(1, vo.getId());
             ResultSet rs = pstmt.executeQuery();
 
@@ -82,9 +94,11 @@ public class BoardDAO {
                         rs.getString("category"),
                         rs.getString("content"),
                         rs.getString("regdate"),
-                        rs.getInt("cnt")
+                        rs.getInt("cnt"),
+                        rs.getString("filename")  // ★ 파일명 포함
                 );
             }
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -131,7 +145,8 @@ public class BoardDAO {
                         rs.getString("category"),
                         rs.getString("content"),
                         rs.getString("regdate"),
-                        rs.getInt("cnt")
+                        rs.getInt("cnt"),
+                        rs.getString("filename")   // ★ 파일명 포함
                 );
                 list.add(vo);
             }
@@ -142,5 +157,4 @@ public class BoardDAO {
 
         return list;
     }
-
 }

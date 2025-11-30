@@ -16,7 +16,7 @@
 
 <h2 class="mb-4">📝 새 글 작성</h2>
 
-<form action="write_ok.jsp" method="post">
+<form action="write_ok.jsp" method="post" enctype="multipart/form-data">
 
   <!-- 제목 -->
   <div class="form-floating mb-3">
@@ -42,9 +42,15 @@
 
   <!-- 내용 -->
   <div class="form-floating mb-4">
-            <textarea class="form-control" id="content" name="content"
-                      style="height: 200px;" placeholder="내용 입력" required></textarea>
+    <textarea class="form-control" id="content" name="content"
+              style="height: 200px;" placeholder="내용 입력" required></textarea>
     <label for="content">내용</label>
+  </div>
+
+  <!-- 파일 업로드 -->
+  <div class="mb-4">
+    <label for="filename" class="form-label">파일 첨부</label>
+    <input type="file" class="form-control" id="filename" name="filename">
   </div>
 
   <!-- 버튼 -->
@@ -54,6 +60,7 @@
   </div>
 
 </form>
+
 
 </body>
 </html>

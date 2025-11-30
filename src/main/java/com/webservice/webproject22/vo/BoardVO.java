@@ -8,8 +8,14 @@ public class BoardVO {
     private String content;
     private String regdate;
     private int cnt;
+    private String filename;
 
-    public BoardVO(int id, String title, String writer, String category, String content, String regdate, int cnt) {
+    // 기본 생성자 (JSP/DAO에서 필수)
+    public BoardVO() {}
+
+    // 전체 필드 생성자
+    public BoardVO(int id, String title, String writer, String category,
+                   String content, String regdate, int cnt, String filename) {
         this.id = id;
         this.title = title;
         this.writer = writer;
@@ -17,8 +23,10 @@ public class BoardVO {
         this.content = content;
         this.regdate = regdate;
         this.cnt = cnt;
+        this.filename = filename; // ★ 업로드된 파일명 그대로 저장해야 함
     }
 
+    // Getter/Setter
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -39,4 +47,7 @@ public class BoardVO {
 
     public int getCnt() { return cnt; }
     public void setCnt(int cnt) { this.cnt = cnt; }
+
+    public String getFilename() { return filename; }
+    public void setFilename(String filename) { this.filename = filename; }
 }
